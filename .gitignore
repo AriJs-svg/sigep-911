@@ -1,0 +1,13 @@
+target/
+dist/
+datos/
+*.db
+*.db-journal
+*.db-wal
+cp.txt
+*.log
+.idea/
+.vscode/
+*.iml
+.DS_Store
+*.zip

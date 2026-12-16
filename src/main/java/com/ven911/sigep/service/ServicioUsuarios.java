@@ -1,5 +1,7 @@
 package com.ven911.sigep.service;
 
+import java.util.List;
+
 import com.ven911.sigep.domain.Rol;
 import com.ven911.sigep.domain.Usuario;
 import com.ven911.sigep.exception.ValidacionException;
@@ -8,8 +10,6 @@ import com.ven911.sigep.security.PasswordHasher;
 import com.ven911.sigep.security.Permiso;
 import com.ven911.sigep.security.SesionActual;
 import com.ven911.sigep.util.Validadores;
-
-import java.util.List;
 
 public final class ServicioUsuarios extends ServicioBase {
 
@@ -60,29 +60,6 @@ public final class ServicioUsuarios extends ServicioBase {
         PasswordHasher.Hash hash = hasher.hashear(password);
         int id = usuarios.insertar(login, nombre, rol, hash.hash(), hash.salt(), true, true);
         auditar("CREAR_USUARIO", "usuario", id, "Usuario " + login + " con rol " + rol.name());
-        return id;
-    }
-
-    /** Alta desde la pantalla de acceso; no exige sesión ni cambio obligatorio de clave. */
-    public int registrarDesdeLogin(String nombreUsuario, String nombreCompleto, Rol rol,
-                                   String password, String confirmacion) {
-        String login = Validadores.usuario(nombreUsuario);
-        String nombre = Validadores.requerido(nombreCompleto, "nombre completo");
-        if (rol == null) {
-            throw new ValidacionException("rol", "Debe seleccionar un rol");
-        }
-        if (password == null || !password.equals(confirmacion)) {
-            throw new ValidacionException("confirmacion", "La confirmación no coincide con la contraseña");
-        }
-        PasswordHasher.validarFortaleza(password);
-        if (usuarios.existeUsuario(login, null)) {
-            throw new ValidacionException("usuario", "Ya existe un usuario con ese identificador");
-        }
-        PasswordHasher.Hash hash = hasher.hashear(password);
-        int id = usuarios.insertar(login, nombre, rol, hash.hash(), hash.salt(), false, true);
-        auditoria.registrarSistema("REGISTRO_USUARIO", "usuario", id,
-                "Usuario " + login + " registrado desde el inicio de sesión con rol " + rol.name()
-                        + "; cambio obligatorio desactivado");
         return id;
     }
 

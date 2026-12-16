@@ -1,5 +1,14 @@
 package com.ven911.sigep;
 
+import java.util.EnumSet;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
+
 import com.ven911.sigep.domain.Rol;
 import com.ven911.sigep.exception.AutenticacionException;
 import com.ven911.sigep.exception.PermisoDenegadoException;
@@ -9,15 +18,6 @@ import com.ven911.sigep.security.Permiso;
 import com.ven911.sigep.security.PoliticaRoles;
 import com.ven911.sigep.security.Sesion;
 import com.ven911.sigep.security.SesionActual;
-import org.junit.jupiter.api.Test;
-
-import java.util.EnumSet;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SeguridadTest extends BasePrueba {
 
@@ -87,19 +87,7 @@ class SeguridadTest extends BasePrueba {
         assertFalse(sesion.usuario().debeCambiarPassword());
     }
 
-    @Test
-    void elRegistroDesdeLoginNoExigeCambioDeContrasena() {
-        int id = ctx.usuarios().registrarDesdeLogin("jefe.registro", "Jefe Registrado",
-                Rol.JEFE_BIENES, "Registro911*", "Registro911*");
-        ctx.autenticacion().cerrarSesion();
-        Sesion sesion = ctx.autenticacion().iniciarSesion("jefe.registro", "Registro911*");
-
-        assertEquals(id, sesion.usuario().id());
-        assertEquals(Rol.JEFE_BIENES, sesion.rol());
-        assertFalse(sesion.usuario().debeCambiarPassword());
-        assertTrue(ctx.auditoria().consultar("REGISTRO_USUARIO", null, null, 10).size() >= 1);
-    }
-
+    
     @Test
     void elAsistenteNoPuedeAdministrarUsuariosNiRespaldos() {
         ctx.usuarios().crear("asistente1", "Asistente de Bienes", Rol.ASISTENTE,

@@ -24,7 +24,7 @@ documentadas como decisiones pendientes. Ver `03-decisiones-pendientes.md`.
 
 | Codigo | Requerimiento | Estado |
 |---|---|---|
-| RF-01 | Autenticacion con usuario, contrasena, bloqueo por intentos, registro desde el acceso y cambio obligatorio solo para el administrador inicial | Implementado |
+| RF-01 | Autenticación con usuario, contraseña, bloqueo por intentos y cambio obligatorio de contraseña para el administrador inicial. Las cuentas son creadas por el Administrador desde el módulo Usuarios | Implementado |
 | RF-02 | Tres roles con permisos aplicados en la capa de servicio | Implementado |
 | RF-03 | Inicio con seis tarjetas de modulo, navegacion lateral por modulo e historial | Implementado |
 | RF-04 | Registro, edicion, consulta y busqueda de bienes inventariables | Implementado |

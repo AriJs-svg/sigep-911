@@ -1,30 +1,5 @@
 package com.ven911.sigep.ui;
 
-import com.ven911.sigep.config.ContextoApp;
-import com.ven911.sigep.domain.Rol;
-import com.ven911.sigep.exception.AutenticacionException;
-import com.ven911.sigep.security.Sesion;
-import com.ven911.sigep.ui.components.Botones;
-import com.ven911.sigep.ui.components.Campos;
-import com.ven911.sigep.ui.components.Errores;
-import com.ven911.sigep.ui.components.Icono;
-import com.ven911.sigep.ui.dialogs.DialogoPassword;
-import com.ven911.sigep.ui.theme.Tema;
-
-import javax.imageio.ImageIO;
-import javax.swing.BorderFactory;
-import javax.swing.Box;
-import javax.swing.BoxLayout;
-import javax.swing.JButton;
-import javax.swing.JComponent;
-import javax.swing.JDialog;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JPasswordField;
-import javax.swing.JTextField;
-import javax.swing.SwingConstants;
-import javax.swing.SwingUtilities;
 import java.awt.BasicStroke;
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -45,7 +20,29 @@ import java.awt.geom.RoundRectangle2D;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.net.URL;
-import java.util.List;
+
+import javax.imageio.ImageIO;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
+
+import com.ven911.sigep.config.ContextoApp;
+import com.ven911.sigep.exception.AutenticacionException;
+import com.ven911.sigep.security.Sesion;
+import com.ven911.sigep.ui.components.Botones;
+import com.ven911.sigep.ui.components.Campos;
+import com.ven911.sigep.ui.components.Errores;
+import com.ven911.sigep.ui.components.Icono;
+import com.ven911.sigep.ui.dialogs.DialogoPassword;
+import com.ven911.sigep.ui.theme.Tema;
 
 /** Pantalla de inicio de sesion con identidad visual VEN 9-1-1. */
 public final class LoginFrame extends JFrame {
@@ -138,18 +135,6 @@ public final class LoginFrame extends JFrame {
         entrar.setAlignmentX(CENTER_ALIGNMENT);
         tarjeta.add(entrar);
         tarjeta.add(Box.createVerticalStrut(7));
-
-        JButton registrar = new JButton("¿No tiene cuenta? Regístrese");
-        registrar.setFont(Tema.fuente(Font.PLAIN, 11));
-        registrar.setForeground(AZUL_TITULO);
-        registrar.setContentAreaFilled(false);
-        registrar.setBorderPainted(false);
-        registrar.setFocusPainted(false);
-        registrar.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
-        registrar.setAlignmentX(CENTER_ALIGNMENT);
-        registrar.addActionListener(e -> abrirRegistro());
-        tarjeta.add(registrar);
-
         tarjeta.add(Box.createVerticalGlue());
         tarjeta.add(pieAcceso());
         tarjeta.add(Box.createVerticalStrut(4));
@@ -164,165 +149,7 @@ public final class LoginFrame extends JFrame {
         password.addActionListener(e -> autenticar());
         SwingUtilities.invokeLater(usuario::requestFocusInWindow);
     }
-
-    private void abrirRegistro() {
-        JDialog dialogo = new JDialog(this, "Registro de usuario", true);
-        dialogo.setSize(500, 650);
-        dialogo.setResizable(false);
-        dialogo.setLocationRelativeTo(this);
-
-        PanelFondo fondo = new PanelFondo("/imagenes/fondo-login.png");
-        fondo.setLayout(new GridBagLayout());
-        PanelCristal tarjeta = new PanelCristal();
-        tarjeta.setLayout(new BoxLayout(tarjeta, BoxLayout.Y_AXIS));
-        tarjeta.setBorder(BorderFactory.createEmptyBorder(18, 34, 16, 34));
-        tarjeta.setPreferredSize(new Dimension(450, 610));
-        tarjeta.setMaximumSize(new Dimension(450, 610));
-
-        JLabel logo = new JLabel();
-        Image imagenLogo = cargarImagen("/imagenes/logo-ven911.png");
-        if (imagenLogo != null) {
-            logo.setIcon(escalarImagen(imagenLogo, 48, 60));
-        } else {
-            logo.setIcon(new Icono(Icono.Tipo.ESCUDO, 40, AZUL_MARINO));
-        }
-        logo.setAlignmentX(CENTER_ALIGNMENT);
-        tarjeta.add(logo);
-        tarjeta.add(Box.createVerticalStrut(4));
-
-        JLabel titulo = new JLabel("Crear cuenta");
-        titulo.setFont(Tema.fuente(Font.BOLD, 22));
-        titulo.setForeground(AZUL_TITULO);
-        titulo.setAlignmentX(CENTER_ALIGNMENT);
-        titulo.setPreferredSize(new Dimension(302, 30));
-        titulo.setMaximumSize(new Dimension(302, 30));
-        titulo.setHorizontalAlignment(SwingConstants.CENTER);
-        tarjeta.add(titulo);
-        tarjeta.add(Box.createVerticalStrut(1));
-
-        JLabel subtitulo = new JLabel("Registro de usuario institucional");
-        subtitulo.setFont(Tema.fuente(Font.PLAIN, 12));
-        subtitulo.setForeground(AZUL_TITULO);
-        subtitulo.setAlignmentX(CENTER_ALIGNMENT);
-        subtitulo.setPreferredSize(new Dimension(302, 16));
-        subtitulo.setMaximumSize(new Dimension(302, 16));
-        subtitulo.setHorizontalAlignment(SwingConstants.CENTER);
-        tarjeta.add(subtitulo);
-        tarjeta.add(Box.createVerticalStrut(7));
-        tarjeta.add(barraTricolor());
-        tarjeta.add(Box.createVerticalStrut(10));
-
-        JTextField nombreCompleto = Campos.texto("Nombre y apellido", 20);
-        JTextField usuarioRegistro = Campos.texto("Usuario", 20);
-        JPasswordField claveRegistro = Campos.password(20);
-        JPasswordField confirmacionRegistro = Campos.password(20);
-        Campos.Selector<Rol> roles = Campos.selector(List.of(Rol.values()), Rol::etiqueta);
-        for (JComponent campo : new JComponent[]{nombreCompleto, usuarioRegistro, roles,
-                claveRegistro, confirmacionRegistro}) {
-            campo.setAlignmentX(LEFT_ALIGNMENT);
-            campo.setMaximumSize(new Dimension(Integer.MAX_VALUE, 34));
-        }
-        roles.setMaximumSize(new Dimension(Integer.MAX_VALUE, 34));
-
-        tarjeta.add(campoRegistro("Nombre completo", nombreCompleto));
-        tarjeta.add(Box.createVerticalStrut(6));
-        tarjeta.add(campoRegistro("Identificador de usuario", usuarioRegistro));
-        tarjeta.add(Box.createVerticalStrut(6));
-        tarjeta.add(campoRegistro("Rol de acceso", roles));
-        JLabel ayudaRol = new JLabel("<html>Administrador: acceso total · Jefe: gestión operativa.<br>Asistente: consulta y gestión básica.</html>");
-        ayudaRol.setFont(Tema.fuente(Font.PLAIN, 9));
-        ayudaRol.setForeground(new Color(66, 93, 124));
-        ayudaRol.setAlignmentX(LEFT_ALIGNMENT);
-        ayudaRol.setMaximumSize(new Dimension(380, 30));
-        tarjeta.add(ayudaRol);
-        tarjeta.add(Box.createVerticalStrut(4));
-        tarjeta.add(campoRegistro("Contraseña", claveRegistro));
-        tarjeta.add(Box.createVerticalStrut(6));
-        tarjeta.add(campoRegistro("Confirmar contraseña", confirmacionRegistro));
-        tarjeta.add(Box.createVerticalStrut(3));
-
-        JLabel requisitos = new JLabel("<html>Mínimo 10 caracteres con mayúscula, minúscula, número y símbolo.</html>");
-        requisitos.setFont(Tema.fuente(Font.PLAIN, 9));
-        requisitos.setForeground(new Color(66, 93, 124));
-        requisitos.setAlignmentX(LEFT_ALIGNMENT);
-        requisitos.setMaximumSize(new Dimension(380, 26));
-        tarjeta.add(requisitos);
-        tarjeta.add(Box.createVerticalStrut(4));
-
-        JLabel errorRegistro = new JLabel(" ", SwingConstants.CENTER);
-        errorRegistro.setForeground(Tema.ROJO);
-        errorRegistro.setFont(Tema.fuente(Font.PLAIN, 10));
-        errorRegistro.setAlignmentX(CENTER_ALIGNMENT);
-        errorRegistro.setMaximumSize(new Dimension(380, 22));
-        errorRegistro.setPreferredSize(new Dimension(380, 22));
-        tarjeta.add(errorRegistro);
-        tarjeta.add(Box.createVerticalStrut(4));
-
-        JButton registrar = Botones.crear("Registrar usuario", Icono.Tipo.CHECK, AZUL_MARINO,
-                Color.WHITE, null, () -> {
-                    String login = Campos.texto(usuarioRegistro);
-                    String clave = new String(claveRegistro.getPassword());
-                    try {
-                        contexto.usuarios().registrarDesdeLogin(login, Campos.texto(nombreCompleto),
-                                roles.valor(), clave, new String(confirmacionRegistro.getPassword()));
-                        dialogo.dispose();
-                        this.usuario.setText(login);
-                        password.setText(clave);
-                        autenticar();
-                    } catch (RuntimeException e) {
-                        errorRegistro.setText(e.getMessage());
-                    }
-                });
-        registrar.setFont(Tema.fuente(Font.BOLD, 13));
-        registrar.setAlignmentX(CENTER_ALIGNMENT);
-        registrar.setMaximumSize(new Dimension(340, 42));
-        registrar.setPreferredSize(new Dimension(340, 42));
-        tarjeta.add(registrar);
-        tarjeta.add(Box.createVerticalStrut(5));
-
-        JButton volver = new JButton("Volver al inicio de sesión");
-        volver.setFont(Tema.fuente(Font.PLAIN, 10));
-        volver.setForeground(AZUL_TITULO);
-        volver.setContentAreaFilled(false);
-        volver.setBorderPainted(false);
-        volver.setFocusPainted(false);
-        volver.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
-        volver.setAlignmentX(CENTER_ALIGNMENT);
-        volver.addActionListener(e -> dialogo.dispose());
-        tarjeta.add(volver);
-
-        GridBagConstraints centro = new GridBagConstraints();
-        centro.gridx = 0;
-        centro.gridy = 0;
-        centro.anchor = GridBagConstraints.CENTER;
-        fondo.add(tarjeta, centro);
-        dialogo.setContentPane(fondo);
-        dialogo.getRootPane().setDefaultButton(registrar);
-        dialogo.setVisible(true);
-    }
-
-    private static JPanel campoRegistro(String etiqueta, JComponent campo) {
-        JPanel bloque = new JPanel();
-        bloque.setOpaque(false);
-        bloque.setLayout(new BoxLayout(bloque, BoxLayout.Y_AXIS));
-        bloque.setAlignmentX(LEFT_ALIGNMENT);
-        bloque.setPreferredSize(new Dimension(380, 52));
-        bloque.setMinimumSize(new Dimension(380, 52));
-        bloque.setMaximumSize(new Dimension(380, 52));
-        JLabel titulo = new JLabel(etiqueta);
-        titulo.setFont(Tema.fuente(Font.BOLD, 10));
-        titulo.setForeground(AZUL_TITULO);
-        titulo.setAlignmentX(LEFT_ALIGNMENT);
-        bloque.add(titulo);
-        bloque.add(Box.createVerticalStrut(3));
-        campo.setAlignmentX(LEFT_ALIGNMENT);
-        campo.setPreferredSize(new Dimension(380, 34));
-        campo.setMinimumSize(new Dimension(380, 34));
-        campo.setMaximumSize(new Dimension(380, 34));
-        bloque.add(campo);
-        return bloque;
-    }
-
+    
     private void autenticar() {
         error.setText(" ");
         entrar.setEnabled(false);

@@ -40,12 +40,7 @@ El sistema obliga a cambiar esa contrasena en el primer acceso.
 
 ## Interfaz de acceso
 
-La pantalla de inicio de sesion usa el fondo institucional del centro de monitoreo, el
-logotipo VEN 9-1-1, la barra tricolor y un panel de acceso semitransparente. Incluye control
-para mostrar u ocultar la contrasena. El enlace "¿No tiene cuenta? Regístrese" abre el
-registro sobre el mismo fondo e incluye nombre completo, usuario, rol y contrasena. Los
-usuarios registrados no tienen cambio obligatorio de contrasena; el administrador inicial
-si lo conserva. La pantalla se adapta al redimensionar la ventana.
+Para entrar al sistema, se muestra la pantalla principal con la imagen del centro de monitoreo, el logo VEN 9-1-1 y la barra tricolor. El formulario pide usuario y contraseña (con opción para ver lo que se escribe) y valida los datos antes de dar acceso. No hay opción de registro libre: las cuentas las crea y administra exclusivamente el Administrador en el módulo Usuarios. La vista es adaptable a cualquier tamaño de ventana.
 
 ![Inicio de sesion](docs/capturas/01-login.png)
 

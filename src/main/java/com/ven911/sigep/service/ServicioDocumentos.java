@@ -1,5 +1,9 @@
 package com.ven911.sigep.service;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+
 import com.ven911.sigep.config.AppConfig;
 import com.ven911.sigep.domain.Bien;
 import com.ven911.sigep.domain.Documento;
@@ -12,10 +16,6 @@ import com.ven911.sigep.repository.ExpedienteRepositorio;
 import com.ven911.sigep.security.Permiso;
 import com.ven911.sigep.util.Archivos;
 import com.ven911.sigep.util.Texto;
-
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.List;
 
 public final class ServicioDocumentos extends ServicioBase {
 
@@ -101,6 +101,11 @@ public final class ServicioDocumentos extends ServicioBase {
         exigir(Permiso.DOCUMENTOS_ELIMINAR);
         Documento documento = documentos.buscarPorId(id)
                 .orElseThrow(() -> new ValidacionException("No existe el documento indicado"));
+                        if (documentos.esSoporteProtegido(id)) {
+            auditar("ELIMINAR_DOCUMENTO_DENEGADO", "documento", id, documento.nombre());
+            throw new ValidacionException("No se puede eliminar este documento: es soporte de una "
+                    + "desincorporación o de un expediente cerrado y debe conservarse en el historial");
+        }
         if (documento.bienId() != null) {
             bienes.buscarPorId(documento.bienId())
                     .filter(b -> documento.ruta().equals(b.fotoPrincipal()))

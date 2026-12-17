@@ -42,9 +42,8 @@ cp target/SIGEP-911-1.0.0.jar iniciar.bat iniciar.sh README.md dist/
 
 ## 3. Funcionalidades terminadas
 
-- Inicio de sesion con hash PBKDF2, salt, bloqueo por intentos, registro de usuarios desde
-  el acceso y cambio obligatorio de clave solo para el administrador inicial.
-- Pantalla de acceso con fondo institucional, panel semitransparente, logotipo VEN 9-1-1, barra tricolor, campos con iconos, control para mostrar u ocultar la contrasena y enlace de registro con seleccion de rol. El fondo se conserva en la ventana de registro y se escala al redimensionar o maximizar.
+- Inicio de sesión con hash PBKDF2, salt, bloqueo por intentos y cambio obligatorio de clave para el administrador inicial. Las cuentas son creadas y administradas por el Administrador desde el módulo Usuarios.
+- Pantalla de acceso con fondo institucional, panel semitransparente, logotipo VEN 9-1-1, barra tricolor, campos con iconos y control para mostrar u ocultar la contraseña. No dispone de registro público.
 - Tres roles con permisos aplicados en servicios y auditoria.
 - Pantalla de inicio con fotografia institucional, logotipo y seis tarjetas de modulo.
 - Navegacion lateral contextual: marca compacta con logo VEN y el texto "Sistema de Respuesta Inmediata"; menu inmediatamente debajo, cada modulo muestra solo sus opciones e Inicio.
@@ -87,24 +86,20 @@ cp target/SIGEP-911-1.0.0.jar iniciar.bat iniciar.sh README.md dist/
 ## 5. Pruebas ejecutadas
 
 ```text
-SeguridadTest              8 pruebas  0 fallos
+SeguridadTest              7 pruebas  0 fallos
 PersistenciaTest           5 pruebas  0 fallos
 ControlPatrimonialTest     8 pruebas  0 fallos
 ArchivosReportesTest       5 pruebas  0 fallos
-Total                     26 pruebas  0 fallos
+Total                     25 pruebas  0 fallos
 ```
 
-Verificacion manual adicional: arranque del JAR empaquetado, captura de la pantalla de acceso
-en 1280x720, 1366x768 y 900x620, registro de un usuario desde el acceso, inicio de sesion
-sin cambio obligatorio, alternancia del control mostrar/ocultar contrasena, apertura de los
-seis modulos, clic en las tarjetas de inicio, recorrido de las rutas y verificacion de los
-menus laterales de los tres roles con Xvfb.
+Verificacion manual adicional: arranque del JAR empaquetado, comprobación de la pantalla de acceso sin registro público, inicio de sesión con el administrador y creación de cuentas desde el módulo Usuarios. Se verifican los permisos correspondientes a cada rol.
 
 Cobertura funcional de las pruebas:
 
 - Hash y politica de contrasenas.
 - Roles y permisos.
-- Autenticacion, bloqueo, registro desde el acceso y cambio de clave.
+- Autenticación, bloqueo, cambio de clave y gestión administrativa de usuarios.
 - Migraciones, claves foraneas e indices.
 - Codigo patrimonial, historial y no reutilizacion.
 - Prohibicion de borrado fisico y de desincorporacion directa.
@@ -135,7 +130,7 @@ Ver `05-plan-de-pruebas.md` para el detalle y las pruebas manuales recomendadas.
 | Adjuntos se guardan y recuperan | Cumple | `ArchivosReportesTest` |
 | Respaldos restaurables | Cumple | `ArchivosReportesTest` |
 | Interfaz no dominada por tablas | Cumple | Tarjetas, fichas, secciones y linea de tiempo |
-| Pruebas automatizadas | Cumple | 26 pruebas, 0 fallos |
+| Pruebas automatizadas | Cumple | 25 pruebas, 0 fallos |
 
 No se marca como "cumple" ninguna accion que solo exista como diseno. Las pruebas manuales de
 interaccion quedan listadas en `05-plan-de-pruebas.md`.

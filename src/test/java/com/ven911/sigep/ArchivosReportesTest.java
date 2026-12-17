@@ -1,15 +1,5 @@
 package com.ven911.sigep;
 
-import com.ven911.sigep.domain.Documento;
-import com.ven911.sigep.domain.TipoDocumento;
-import com.ven911.sigep.domain.Rol;
-import com.ven911.sigep.exception.PermisoDenegadoException;
-import com.ven911.sigep.exception.ValidacionException;
-import com.ven911.sigep.security.SesionActual;
-import com.ven911.sigep.reports.FormatoReporte;
-import com.ven911.sigep.repository.FiltroBien;
-import org.junit.jupiter.api.Test;
-
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
@@ -18,6 +8,16 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
+
+import com.ven911.sigep.domain.Documento;
+import com.ven911.sigep.domain.Rol;
+import com.ven911.sigep.domain.TipoDocumento;
+import com.ven911.sigep.exception.PermisoDenegadoException;
+import com.ven911.sigep.exception.ValidacionException;
+import com.ven911.sigep.reports.FormatoReporte;
+import com.ven911.sigep.repository.FiltroBien;
+import com.ven911.sigep.security.SesionActual;
 
 class ArchivosReportesTest extends BasePrueba {
 
@@ -43,6 +43,27 @@ class ArchivosReportesTest extends BasePrueba {
         assertTrue(ctx.documentos().porBien(bien).isEmpty());
     }
 
+        @Test
+    void losSoportesDeUnaDesincorporacionNoSePuedenEliminar() throws Exception {
+        int bien = crearBien("Bien con soportes de desincorporacion");
+        Path origen = temp.resolve("acta-desincorporacion.txt");
+        Files.writeString(origen, "Acta que debe conservarse");
+        int documento = ctx.documentos().adjuntar(origen, bien, null, TipoDocumento.ACTA,
+                "Acta de desincorporacion");
+        Path copia = ctx.documentos().rutaAbsoluta(ctx.documentos().porBien(bien).get(0));
+
+        int solicitud = ctx.desincorporaciones().solicitar(bien,
+                com.ven911.sigep.domain.MotivoDesincorporacion.OBSOLESCENCIA,
+                "Equipo sin repuestos disponibles");
+        ctx.desincorporaciones().revisar(solicitud, "Revisado por el area de Bienes");
+        ctx.desincorporaciones().aprobar(solicitud, "Autorizado segun procedimiento interno");
+        ctx.desincorporaciones().ejecutar(solicitud, "Ejecutado con acta y soportes");
+
+        assertThrows(ValidacionException.class, () -> ctx.documentos().eliminar(documento));
+        assertTrue(Files.exists(copia));
+        assertEquals(1, ctx.documentos().porBien(bien).size());
+    }
+    
     @Test
     void elAsistenteNoPuedeEliminarDocumentos() throws Exception {
         int bien = crearBien("Bien con documento protegido");

@@ -1,11 +1,5 @@
 package com.ven911.sigep.repository;
 
-import com.ven911.sigep.config.BaseDatos;
-import com.ven911.sigep.exception.PersistenciaException;
-import com.ven911.sigep.domain.Documento;
-import com.ven911.sigep.domain.TipoDocumento;
-import com.ven911.sigep.util.Fechas;
-
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -13,6 +7,12 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
+import com.ven911.sigep.config.BaseDatos;
+import com.ven911.sigep.domain.Documento;
+import com.ven911.sigep.domain.TipoDocumento;
+import com.ven911.sigep.exception.PersistenciaException;
+import com.ven911.sigep.util.Fechas;
 
 public final class DocumentoRepositorio extends RepositorioBase {
 
@@ -89,6 +89,27 @@ public final class DocumentoRepositorio extends RepositorioBase {
         ejecutar("DELETE FROM documento WHERE id = ?", id);
     }
 
+    /**
+     * Indica si el documento es un soporte que debe conservarse: pertenece a un expediente
+     * de desincorporación, a un expediente cerrado o archivado, a un bien ya desincorporado
+     * o a un bien con una desincorporación en trámite o ejecutada.
+     */
+    public boolean esSoporteProtegido(int id) {
+        return contar("""
+                SELECT COUNT(*)
+                FROM documento d
+                LEFT JOIN expediente e ON e.id = d.expediente_id
+                LEFT JOIN bien b ON b.id = d.bien_id
+                WHERE d.id = ?
+                  AND (e.tipo = 'DESINCORPORACION'
+                       OR e.estado IN ('CERRADO', 'ARCHIVADO')
+                       OR b.estado = 'DESINCORPORADO'
+                       OR EXISTS (SELECT 1
+                                  FROM desincorporacion x
+                                  WHERE x.estado <> 'RECHAZADA'
+                                    AND (x.bien_id = d.bien_id OR x.expediente_id = d.expediente_id)))
+                """, id) > 0;
+    }
     public long contar() {
         return contar("SELECT COUNT(*) FROM documento");
     }

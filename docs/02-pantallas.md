@@ -27,21 +27,12 @@
 - Objetivo: autenticar al usuario y mostrar su rol.
 - Informacion: marca VEN 9-1-1, nombre del sistema, usuario, contrasena y mensajes de
   error.
-- Acciones: iniciar sesion, registrarse y salir.
-- Campos de acceso: identificador y contrasena.
-- Registro: el enlace "¿No tiene cuenta? Regístrese" abre una ventana modal sobre el mismo
-  fondo institucional con nombre completo, usuario, rol, contrasena y confirmacion.
-  Los roles disponibles son Administrador, Jefe de Bienes y Asistente.
-- Validaciones: usuario existente, contrasena correcta, cuenta activa, bloqueo temporal;
-  en el registro se valida identificador unico, nombre obligatorio y politica de contrasena.
-- El usuario creado desde el registro inicia sesion sin cambio obligatorio de contrasena.
-  El administrador inicial de una base nueva conserva el cambio obligatorio de seguridad.
-- Permisos: publico.
-- Visual: fondo institucional del centro de monitoreo, panel central semitransparente con
-  logotipo VEN 9-1-1, nombre del sistema, barra tricolor, campos con iconos, boton para
-  mostrar u ocultar la contrasena, enlace de registro y pie de acceso autorizado. La
-  ventana de registro reutiliza el mismo fondo; la imagen se escala conservando
-  proporciones al redimensionar o maximizar.
+- Acciones: iniciar sesión y salir.
+- Campos de acceso: identificador y contraseña.
+- Validaciones: usuario existente, contraseña correcta, cuenta activa y bloqueo temporal.
+- Gestión de usuarios: las cuentas se crean y administran desde el módulo Usuarios por el Administrador. No existe registro público desde la pantalla de acceso.
+- Permisos: público para el acceso; la administración de cuentas requiere permisos de Administrador.
+- Visual: fondo institucional del centro de monitoreo, panel central semitransparente con logotipo VEN 9-1-1, nombre del sistema, barra tricolor, campos con iconos, botón para mostrar u ocultar la contraseña y pie de acceso autorizado. La pantalla conserva sus proporciones al redimensionar o maximizar.
 
 ## 2. Inicio y navegacion por modulos
 
